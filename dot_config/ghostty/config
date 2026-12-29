@@ -1,0 +1,27 @@
+# ── Window ────────────────────────────────────────────
+window-width = 135
+window-height = 35
+window-padding-x = 18
+window-padding-y = 14
+# Spread leftover space evenly around the edges
+window-padding-balance = true
+# No size popup while resizing (tiling window managers resize a lot)
+resize-overlay = never
+
+# ── Font ──────────────────────────────────────────────
+font-family = "Jetbrains Mono Nerd Font"
+font-style = regular
+font-size = 14
+
+# ── Theme ─────────────────────────────────────────────
+theme = Vague
+# Dimmer grey so zsh suggestions look different from typed text
+palette = 8=#676768
+
+# ── Behaviour ─────────────────────────────────────────
+confirm-close-surface = false
+mouse-hide-while-typing = true
+
+# ── Speed ─────────────────────────────────────────────
+# Keep Ghostty running in the background so new windows open instantly
+quit-after-last-window-closed = false
