@@ -1,0 +1,88 @@
+{
+    // Left box, drawn by two.sh: main info, then hardware details
+    // Every row's widths add up to 54, which keeps the right border straight:
+    // {name<26} pads to the right, {name>14} to the left, {name:16} cuts.
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+
+    "logo": { "type": "none" },
+
+    // Bars: green up to 50%, yellow up to 80%, then red (battery: reversed)
+    "display": {
+        "separator": "",
+        "size": { "ndigits": 1 },
+        "temp": {
+            "ndigits": 0,
+            "color": { "green": "#a3bb88", "yellow": "#d0b27c", "red": "#e75a50" }
+        },
+        "percent": {
+            "type": ["num", "num-color", "bar", "bar-monochrome"],
+            "ndigits": 0,
+            "width": 3,
+            "color": { "green": "#a3bb88", "yellow": "#d0b27c", "red": "#e75a50" }
+        },
+        "bar": {
+            "width": 20,
+            "char": { "elapsed": "■", "total": "■" },
+            "border": { "left": "", "right": "" },
+            "color": { "elapsed": "auto", "total": "#343532" }
+        }
+    },
+
+    "modules": [
+        // System
+        { "type": "custom", "format": "{##6f7169}┏━ {##a3bb88}System {##6f7169}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓" },
+        { "type": "os", "key": "{##6f7169}┃  {##a3bb88}  {##9b9b93}OS        ",
+          "format": "{##ebe7da}{pretty-name<26}{##7d7d76}{build-id<14}{arch>14}{##6f7169} ┃" },
+        { "type": "kernel", "key": "{##6f7169}┃  {##a3bb88}  {##9b9b93}Kernel    ",
+          "format": "{##ebe7da}{release<26}{##7d7d76}{version:22}      {##6f7169} ┃" },
+        { "type": "host", "key": "{##6f7169}┃  {##a3bb88}󰌢  {##9b9b93}Host      ",
+          "format": "{##ebe7da}{name:19}       {##7d7d76}{vendor>28}{##6f7169} ┃" },
+        { "type": "uptime", "key": "{##6f7169}┃  {##a3bb88}󰥔  {##9b9b93}Uptime    ",
+          "format": "{##ebe7da}{formatted<32}{##7d7d76}since {boot-time:16}{##6f7169} ┃" },
+        { "type": "packages", "key": "{##6f7169}┃  {##a3bb88}󰏖  {##9b9b93}Packages  ",
+          "format": "{##ebe7da}{all<26}{##7d7d76}pacman {pacman<9}flatpak {flatpak-all>4}{##6f7169} ┃" },
+        { "type": "wm", "key": "{##6f7169}┃  {##a3bb88}  {##9b9b93}WM        ",
+          "format": "{##ebe7da}{pretty-name<26}{##7d7d76}{protocol-name<14}{version>14}{##6f7169} ┃" },
+        { "type": "shell", "key": "{##6f7169}┃  {##a3bb88}  {##9b9b93}Shell     ",
+          "format": "{##ebe7da}{pretty-name<26}{##7d7d76}{exe-path<14}{version>14}{##6f7169} ┃" },
+        { "type": "terminal", "key": "{##6f7169}┃  {##a3bb88}  {##9b9b93}Terminal  ",
+          "format": "{##ebe7da}{pretty-name<26}{##7d7d76}{version>28}{##6f7169} ┃" },
+
+        // Hardware
+        { "type": "custom", "format": "{##6f7169}┣━ {##a3bb88}Hardware {##6f7169}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫" },
+        { "type": "cpu", "key": "{##6f7169}┃  {##a3bb88}  {##9b9b93}CPU       ",
+          "format": "{##ebe7da}{name<26}{##7d7d76}{freq-max<14}{cores-physical>9}C/{cores-logical>2}T{##6f7169} ┃" },
+        { "type": "gpu", "hideType": "integrated", "key": "{##6f7169}┃  {##a3bb88}󰢮  {##9b9b93}GPU       ",
+          "format": "{##ebe7da}{name:16}          {##7d7d76}{driver:6}        {type>14}{##6f7169} ┃" },
+        { "type": "gpu", "hideType": "discrete", "key": "{##6f7169}┃  {##a3bb88}󰢮  {##9b9b93}GPU       ",
+          "format": "{##ebe7da}{name:18}        {##7d7d76}{driver<14}{type>14}{##6f7169} ┃" },
+        { "type": "memory", "key": "{##6f7169}┃  {##a3bb88}  {##9b9b93}Memory    ",
+          "format": "{percentage-bar} {percentage}{##ebe7da}{used>14}{##7d7d76} / {total>12}{##6f7169} ┃" },
+        { "type": "swap", "key": "{##6f7169}┃  {##a3bb88}󰓡  {##9b9b93}Swap      ",
+          "format": "{percentage-bar} {percentage}{##ebe7da}{used>14}{##7d7d76} / {total>12}{##6f7169} ┃" },
+        { "type": "disk", "folders": "/", "key": "{##6f7169}┃  {##a3bb88}󰋊  {##9b9b93}Disk      ",
+          "format": "{size-percentage-bar} {size-percentage}{##ebe7da}{size-used>14}{##7d7d76} / {size-total>12}{##6f7169} ┃" },
+        { "type": "display", "key": "{##6f7169}┃  {##a3bb88}󰍹  {##9b9b93}Display   ",
+          "format": "{##ebe7da}{width<4} × {height<19}{##7d7d76}{name<14}{refresh-rate>11} Hz{##6f7169} ┃" },
+        { "type": "battery", "key": "{##6f7169}┃  {##a3bb88}󰁹  {##9b9b93}Battery   ",
+          "format": "{capacity-bar} {capacity} {##7d7d76}{status>28}{##6f7169} ┃" },
+
+        // Hardware details
+        { "type": "custom", "format": "{##6f7169}┣━ {##d0b27c}Hardware details {##6f7169}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫" },
+        { "type": "board", "key": "{##6f7169}┃  {##d0b27c}󰍛  {##9b9b93}Board     ",
+          "format": "{##ebe7da}{name<26}{##7d7d76}{vendor<22}{version>6}{##6f7169} ┃" },
+        { "type": "bios", "key": "{##6f7169}┃  {##d0b27c}󰘚  {##9b9b93}Firmware  ",
+          "format": "{##ebe7da}{version<26}{##7d7d76}{date<14}{type>14}{##6f7169} ┃" },
+        { "type": "cpu", "temp": true, "key": "{##6f7169}┃  {##d0b27c}󰔏  {##9b9b93}CPU temp  ",
+          "format": "{##ebe7da}{temperature<26}{##7d7d76}{march<14}{technology>14}{##6f7169} ┃" },
+        { "type": "cpucache", "compact": true, "key": "{##6f7169}┃  {##d0b27c}󰍛  {##9b9b93}Cache     ",
+          "format": "{##ebe7da}{result<54}{##6f7169} ┃" },
+        { "type": "physicalmemory", "key": "{##6f7169}┃  {##d0b27c}󰍛  {##9b9b93}RAM stick ",
+          "format": "{##ebe7da}{vendor<26}{##7d7d76}{type}-{running-speed<9}{size>14}{##6f7169} ┃" },
+        { "type": "btrfs", "key": "{##6f7169}┃  {##d0b27c}󰙅  {##9b9b93}Btrfs     ",
+          "format": "{allocated-percentage-bar} {allocated-percentage}{##ebe7da}{allocated>14}{##7d7d76} / {total>12}{##6f7169} ┃" },
+        { "type": "physicaldisk", "hideVirtual": true, "key": "{##6f7169}┃  {##d0b27c}󱎂  {##9b9b93}Drive     ",
+          "format": "{##ebe7da}{name:20}      {##7d7d76}{interconnect<5}{physical-type<9}{size>14}{##6f7169} ┃" },
+        { "type": "custom", "format": "{##6f7169}┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛" }
+    ]
+}

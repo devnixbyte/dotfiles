@@ -1,0 +1,89 @@
+{
+    // Right box, drawn by two.sh: system and desktop details, network, devices
+    // Every row's widths add up to 54, which keeps the right border straight:
+    // {name<26} pads to the right, {name>14} to the left, {name:16} cuts.
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+
+    "logo": { "type": "none" },
+
+    // Bars: green up to 50%, yellow up to 80%, then red (battery: reversed)
+    "display": {
+        "separator": "",
+        "size": { "ndigits": 1 },
+        "temp": {
+            "ndigits": 0,
+            "color": { "green": "#a3bb88", "yellow": "#d0b27c", "red": "#e75a50" }
+        },
+        "percent": {
+            "type": ["num", "num-color", "bar", "bar-monochrome"],
+            "ndigits": 0,
+            "width": 3,
+            "color": { "green": "#a3bb88", "yellow": "#d0b27c", "red": "#e75a50" }
+        },
+        "bar": {
+            "width": 20,
+            "char": { "elapsed": "■", "total": "■" },
+            "border": { "left": "", "right": "" },
+            "color": { "elapsed": "auto", "total": "#343532" }
+        }
+    },
+
+    "modules": [
+        // System details
+        { "type": "custom", "format": "{##6f7169}┏━ {##d0b27c}System details {##6f7169}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓" },
+        { "type": "initsystem", "key": "{##6f7169}┃  {##d0b27c}󰒓  {##9b9b93}Init      ",
+          "format": "{##ebe7da}{name<26}{##7d7d76}{version>28}{##6f7169} ┃" },
+        { "type": "disk", "folders": "/", "key": "{##6f7169}┃  {##d0b27c}󰃭  {##9b9b93}Installed ",
+          "format": "{##ebe7da}{create-time:10}                {##7d7d76}{days>23} days{##6f7169} ┃" },
+        { "type": "processes", "key": "{##6f7169}┃  {##d0b27c}󰓌  {##9b9b93}Processes ",
+          "format": "{##ebe7da}{result<26}{##7d7d76}{threads>20} threads{##6f7169} ┃" },
+        { "type": "loadavg", "key": "{##6f7169}┃  {##d0b27c}󰓅  {##9b9b93}Load      ",
+          "format": "{##ebe7da}{loadavg1<5}{##7d7d76}1m                   {##ebe7da}{loadavg2<5}{##7d7d76}5m{##ebe7da}{loadavg3>17}{##7d7d76} 15m{##6f7169} ┃" },
+
+        // Desktop details
+        { "type": "custom", "format": "{##6f7169}┣━ {##d0b27c}Desktop details {##6f7169}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫" },
+        { "type": "theme", "key": "{##6f7169}┃  {##d0b27c}󰏘  {##9b9b93}Theme     ",
+          "format": "{##ebe7da}{theme2<54}{##6f7169} ┃" },
+        { "type": "icons", "key": "{##6f7169}┃  {##d0b27c}󰸋  {##9b9b93}Icons     ",
+          "format": "{##ebe7da}{icons2<54}{##6f7169} ┃" },
+        { "type": "cursor", "key": "{##6f7169}┃  {##d0b27c}󰆿  {##9b9b93}Cursor    ",
+          "format": "{##ebe7da}{theme<40}{##7d7d76}{size>12}px{##6f7169} ┃" },
+        { "type": "font", "key": "{##6f7169}┃  {##d0b27c}  {##9b9b93}Font      ",
+          "format": "{##ebe7da}{font3<54}{##6f7169} ┃" },
+        { "type": "terminalfont", "key": "{##6f7169}┃  {##d0b27c}󰛖  {##9b9b93}Term font ",
+          "format": "{##ebe7da}{name<40}{##7d7d76}{size>12}pt{##6f7169} ┃" },
+        { "type": "editor", "key": "{##6f7169}┃  {##d0b27c}󰏫  {##9b9b93}Editor    ",
+          "format": "{##ebe7da}{name<26}{##7d7d76}{version>28}{##6f7169} ┃" },
+        { "type": "terminalsize", "key": "{##6f7169}┃  {##d0b27c}󰩨  {##9b9b93}Size      ",
+          "format": "{##ebe7da}{columns<4}× {rows<20}{##7d7d76}{width>21} × {height>4}{##6f7169} ┃" },
+        { "type": "media", "key": "{##6f7169}┃  {##d0b27c}󰝚  {##9b9b93}Playing   ",
+          "format": "{##ebe7da}{title<54}{##6f7169} ┃" },
+
+        // Network
+        { "type": "custom", "format": "{##6f7169}┣━ {##8db0bf}Network {##6f7169}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫" },
+        { "type": "wifi", "key": "{##6f7169}┃  {##8db0bf}󰖩  {##9b9b93}Wi-Fi     ",
+          "format": "{##ebe7da}{ssid<26}{##7d7d76}{band>3} GHz{security>21}{##6f7169} ┃" },
+        { "type": "wifi", "key": "{##6f7169}┃  {##8db0bf}󰢾  {##9b9b93}Signal    ",
+          "format": "{signal-quality-bar} {signal-quality} {##7d7d76}{protocol>28}{##6f7169} ┃" },
+        { "type": "localip", "key": "{##6f7169}┃  {##8db0bf}󰩟  {##9b9b93}Local IP  ",
+          "format": "{##ebe7da}{ipv4<26}{##7d7d76}{ifname>28}{##6f7169} ┃" },
+        { "type": "dns", "showType": "ipv4", "key": "{##6f7169}┃  {##8db0bf}󰇖  {##9b9b93}DNS       ",
+          "format": "{##ebe7da}{result<54}{##6f7169} ┃" },
+        { "type": "bluetoothradio", "key": "{##6f7169}┃  {##8db0bf}󰂯  {##9b9b93}Bluetooth ",
+          "format": "{##ebe7da}{name<26}{##7d7d76}{version>28}{##6f7169} ┃" },
+
+        // Devices
+        { "type": "custom", "format": "{##6f7169}┣━ {##8db0bf}Devices {##6f7169}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫" },
+        { "type": "bluetooth", "key": "{##6f7169}┃  {##8db0bf}󰋋  {##9b9b93}Connected ",
+          "format": "{##ebe7da}{name<40}{##7d7d76}{type>14}{##6f7169} ┃" },
+        { "type": "sound", "percent": { "green": 1, "yellow": 0 }, "key": "{##6f7169}┃  {##8db0bf}󰕾  {##9b9b93}Sound     ",
+          "format": "{?volume-percentage}{volume-percentage-bar} {volume-percentage} {?}{/volume-percentage}                          {/}{##ebe7da}{name>28}{##6f7169} ┃" },
+        { "type": "keyboard", "ignores": ["AT Translated", "BY Tech Kreo Swarm Keyboard", "Logitech"], "key": "{##6f7169}┃  {##8db0bf}󰌌  {##9b9b93}Keyboard  ",
+          "format": "{##ebe7da}{name<54}{##6f7169} ┃" },
+        { "type": "mouse", "ignores": ["BY Tech Kreo", "ELAN1203:00 04F3:307A Mouse"], "key": "{##6f7169}┃  {##8db0bf}󰍽  {##9b9b93}Mouse     ",
+          "format": "{##ebe7da}{name<54}{##6f7169} ┃" },
+        { "type": "camera", "key": "{##6f7169}┃  {##8db0bf}󰄀  {##9b9b93}Camera    ",
+          "format": "{##ebe7da}{name:20}      {##7d7d76}{width>20} × {height>5}{##6f7169} ┃" },
+        { "type": "custom", "format": "{##6f7169}┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛" }
+    ]
+}

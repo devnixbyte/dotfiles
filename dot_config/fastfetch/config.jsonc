@@ -1,0 +1,13 @@
+{
+    // Two boxes of equal height, drawn by two.sh.
+    // Change the rows in two-left.jsonc and two-right.jsonc.
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+
+    "logo": {
+        "type": "command-raw",
+        "source": "exec $HOME/.config/fastfetch/two.sh",
+        "padding": { "left": 1, "right": 0 }
+    },
+
+    "modules": []
+}
