@@ -3,7 +3,7 @@ require("full-border"):setup({
 	type = ui.Border.ROUNDED,
 })
 
--- require("no-status"):setup()
+require("no-status"):setup()
 
 -- Path at the top looks like the starship folder pill:
 -- dark icon cap, green body, house icon in ~
