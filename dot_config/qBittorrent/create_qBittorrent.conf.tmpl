@@ -1,0 +1,38 @@
+[Appearance]
+ColorScheme=Dark
+Style=Breeze
+
+[Application]
+FileLogger\Age=1
+FileLogger\AgeType=1
+FileLogger\Backup=true
+FileLogger\DeleteOld=true
+FileLogger\Enabled=true
+FileLogger\MaxSizeBytes=66560
+FileLogger\Path={{ .chezmoi.homeDir }}/.local/share/qBittorrent/logs
+GUI\Notifications\TorrentAdded=false
+
+[BitTorrent]
+Session\DefaultSavePath={{ .chezmoi.homeDir }}/Downloads/Torrent
+Session\QueueingSystemEnabled=false
+Session\StartPaused=false
+
+[Core]
+AutoDeleteAddedTorrentFile=Never
+
+[GUI]
+DownloadTrackerFavicon=false
+Log\Enabled=false
+
+[LegalNotice]
+Accepted=true
+
+[Meta]
+MigrationVersion=12
+
+[Preferences]
+Connection\ResolvePeerCountries=true
+General\CloseToTrayNotified=true
+General\CustomUIThemePath={{ .chezmoi.homeDir }}/.config/qBittorrent/everforest-dark-hard/everforest-dark-hard.qbtheme
+General\Locale=en
+General\UseCustomUITheme=true

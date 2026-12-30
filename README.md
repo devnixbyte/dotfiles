@@ -8,6 +8,7 @@ My dotfiles, now managed with [chezmoi](https://www.chezmoi.io/).
 - **starship**: prompt, in `~/.config/starship/starship.toml`
 - **ghostty**: terminal, in `~/.config/ghostty/config`
 - **fastfetch**: system info in two boxes, in `~/.config/fastfetch`. Change the rows in `two-left.jsonc` and `two-right.jsonc`
+- **qBittorrent**: settings and the Everforest theme, in `~/.config/qBittorrent`. The settings are only written if you have none yet, and the WebUI login is not included
 
 ## Install
 
