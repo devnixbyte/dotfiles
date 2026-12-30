@@ -1,0 +1,171 @@
+# Accents: Everforest, same as the starship prompt and eza (ls)
+# Greys: Ghostty's Vague theme. No background is set, so Ghostty's shows through.
+#
+# greys   #252530 panel  #333738 highlight  #475258 pill cap (starship)  #676768 dim  #cdcdcd text
+# accents #a7c080 green  #dbbc7f yellow  #83c092 aqua  #7fbbb3 blue
+#         #e67e80 red    #e69875 orange  #d699b6 purple
+# from Ghostty  #6e94b2 deep blue  #aeaed1 lavender
+#
+# Each popup has its own colour:
+#   input green, pick blue, confirm red, spot aqua, tasks orange, help purple, which yellow, cmp lavender
+
+[mgr]
+cwd = { fg = "#2d353b", bg = "#a7c080", bold = true }   # path pill, drawn in init.lua
+
+find_keyword  = { fg = "#dbbc7f", bold = true, underline = true }
+find_position = { fg = "#d699b6", bold = true }
+
+symlink_target = { fg = "#83c092", italic = true }
+
+marker_copied   = { fg = "#a7c080", bg = "#a7c080" }
+marker_cut      = { fg = "#e67e80", bg = "#e67e80" }
+marker_marked   = { fg = "#83c092", bg = "#83c092" }
+marker_selected = { fg = "#dbbc7f", bg = "#dbbc7f" }
+
+count_copied   = { fg = "#2d353b", bg = "#a7c080", bold = true }
+count_cut      = { fg = "#2d353b", bg = "#e67e80", bold = true }
+count_selected = { fg = "#2d353b", bg = "#dbbc7f", bold = true }
+
+border_style = { fg = "#676768" }
+
+# Code preview colours
+syntect_theme = "~/.config/yazi/everforest.tmTheme"
+
+[tabs]
+active    = { fg = "#2d353b", bg = "#7fbbb3", bold = true }
+inactive  = { fg = "#9da9a0", bg = "#333738" }
+sep_inner = { open = "\uE0B6", close = "\uE0B4" }
+sep_outer = { open = "\uE0B6", close = "\uE0B4" }
+
+[mode]
+normal_main = { fg = "#2d353b", bg = "#7fbbb3", bold = true }
+normal_alt  = { fg = "#7fbbb3", bg = "#475258" }
+select_main = { fg = "#2d353b", bg = "#dbbc7f", bold = true }
+select_alt  = { fg = "#dbbc7f", bg = "#475258" }
+unset_main  = { fg = "#2d353b", bg = "#e67e80", bold = true }
+unset_alt   = { fg = "#e67e80", bg = "#475258" }
+
+# Highlighted file: a soft grey pill, text keeps the file's own colour
+[indicator]
+current = { bg = "#333738", bold = true }
+parent  = { bg = "#252530" }
+preview = { bg = "#252530" }
+padding = { open = "\uE0B6", close = "\uE0B4" }
+
+[status]
+sep_left  = { open = "\uE0B6", close = "\uE0B4" }
+sep_right = { open = "\uE0B6", close = "\uE0B4" }
+
+perm_sep   = { fg = "#676768" }
+perm_type  = { fg = "#d699b6" }
+perm_read  = { fg = "#9da9a0" }
+perm_write = { fg = "#9da9a0" }
+perm_exec  = { fg = "#e69875" }
+
+progress_label  = { fg = "#cdcdcd", bold = true }
+progress_normal = { fg = "#a7c080", bg = "#333738" }
+progress_error  = { fg = "#e67e80", bg = "#333738" }
+
+[which]
+border          = { fg = "#dbbc7f" }
+cand            = { fg = "#dbbc7f", bold = true }
+rest            = { fg = "#e69875" }
+desc            = { fg = "#cdcdcd" }
+separator_style = { fg = "#676768" }
+
+[confirm]
+border  = { fg = "#e67e80" }
+title   = { fg = "#e67e80", bold = true }
+body    = { fg = "#cdcdcd" }
+list    = { fg = "#cdcdcd" }
+btn_yes = { fg = "#2d353b", bg = "#e67e80", bold = true }
+btn_no  = { fg = "#9da9a0" }
+
+[spot]
+border   = { fg = "#83c092" }
+title    = { fg = "#83c092", bold = true }
+tbl_col  = { fg = "#7fbbb3" }
+tbl_cell = { fg = "#2d353b", bg = "#83c092" }
+
+[notify]
+title_info  = { fg = "#a7c080" }
+title_warn  = { fg = "#dbbc7f" }
+title_error = { fg = "#e67e80" }
+
+[pick]
+border   = { fg = "#7fbbb3" }
+active   = { fg = "#7fbbb3", bold = true }
+inactive = { fg = "#cdcdcd" }
+
+[input]
+border   = { fg = "#a7c080" }
+title    = { fg = "#a7c080", bold = true }
+value    = { fg = "#cdcdcd" }
+selected = { bg = "#333738" }
+
+[cmp]
+border   = { fg = "#aeaed1" }
+active   = { fg = "#2d353b", bg = "#aeaed1" }
+inactive = { fg = "#cdcdcd" }
+
+[tasks]
+border  = { fg = "#e69875" }
+title   = { fg = "#e69875", bold = true }
+hovered = { fg = "#e69875", bold = true }
+
+[help]
+border  = { fg = "#d699b6" }
+chord   = { fg = "#dbbc7f" }
+action  = { fg = "#cdcdcd" }
+hovered = { bg = "#333738", bold = true }
+
+# Icons of common folders, so they stand out from the green ones
+[icon]
+prepend_dirs = [
+	{ name = "Desktop",   text = "\uF108", fg = "#83c092" },
+	{ name = "Documents", text = "\U000F0219", fg = "#aeaed1" },
+	{ name = "Downloads", text = "\U000F01DA", fg = "#a7c080" },
+	{ name = "Music",     text = "\U000F075A", fg = "#e67e80" },
+	{ name = "Pictures",  text = "\U000F02E9", fg = "#d699b6" },
+	{ name = "Videos",    text = "\U000F0567", fg = "#e69875" },
+	{ name = ".config",   text = "\uE5FC", fg = "#dbbc7f" },
+]
+
+# File names. First match wins. Follows ~/.config/eza/theme.yml (green folders),
+# plus blue settings and lavender documents. Icon colours: see init.lua
+[filetype]
+rules = [
+	# Broken links, then links
+	{ url = "*",  is = "orphan", fg = "#e67e80" },
+	{ url = "*",  is = "link", fg = "#83c092" },
+	{ url = "*/", is = "link", fg = "#83c092" },
+	# Folders (hidden ones aqua)
+	{ url = "**/.*/", fg = "#83c092" },
+	{ url = "*/", fg = "#a7c080", bold = true },
+	# Pipes, sockets, devices
+	{ url = "*", is = "fifo",  fg = "#e69875" },
+	{ url = "*", is = "sock",  fg = "#e69875" },
+	{ url = "*", is = "block", fg = "#e69875" },
+	{ url = "*", is = "char",  fg = "#e69875" },
+	# Programs
+	{ url = "*", is = "exec", fg = "#e69875", bold = true },
+	# Build files
+	{ url = "**/{Makefile,makefile,CMakeLists.txt,Cargo.toml,package.json,pyproject.toml,go.mod,Dockerfile,justfile,meson.build,PKGBUILD}", fg = "#dbbc7f", bold = true },
+	# Code
+	{ url = "*.{c,h,cc,cpp,cxx,hpp,hh,rs,go,py,js,mjs,cjs,jsx,ts,tsx,lua,rb,java,kt,swift,zig,hs,ml,ex,exs,php,pl,r,jl,cs,scala,dart,nim,vue,svelte,html,css,scss,sql,asm,s,sh,bash,zsh,fish,vim,el,nix,qml,ipynb}", fg = "#dbbc7f" },
+	# Settings and data
+	{ url = "*.{toml,yaml,yml,json,jsonc,ini,conf,cfg,xml,csv,lock,env,desktop,service,theme,tmTheme}", fg = "#7fbbb3" },
+	# Documents
+	{ url = "*.{md,txt,rst,org,tex,typ,pdf,epub,doc,docx,odt,ods,odp,xls,xlsx,ppt,pptx}", fg = "#aeaed1" },
+	# Images, video, music
+	{ url = "*.{png,jpg,jpeg,gif,webp,avif,svg,bmp,ico,tif,tiff,heic,mp4,mkv,webm,mov,avi,mp3,flac,ogg,opus,wav,m4a}", fg = "#d699b6" },
+	{ mime = "**/image/*", fg = "#d699b6" },
+	{ mime = "**/{audio,video}/*", fg = "#d699b6" },
+	# Archives
+	{ url = "*.{zip,rar,7z,tar,gz,tgz,xz,zst,bz2,lzma,iso,deb,rpm}", fg = "#e67e80" },
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#e67e80" },
+	# Temporary and compiled files
+	{ url = "*.{tmp,swp,swo,bak,o,pyc,class}", fg = "#676768" },
+	# Everything else
+	{ url = "*", fg = "#d3c6aa" },
+]
